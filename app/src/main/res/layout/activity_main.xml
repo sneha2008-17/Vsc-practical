@@ -74,6 +74,12 @@
             android:layout_height="wrap_content"
             android:text="History"
             android:layout_weight="1"/>
+        <Button
+            android:id="@+id/clhis"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="clear History"
+            android:layout_weight="1"/>
 
 
     </LinearLayout>

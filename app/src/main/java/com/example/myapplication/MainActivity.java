@@ -11,8 +11,12 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import java.util.ArrayList;
+
 
 public class MainActivity extends AppCompatActivity {
+
+    private ArrayList<String> historyList=new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -27,6 +31,8 @@ public class MainActivity extends AppCompatActivity {
         Button sub = findViewById(R.id.sub);
         Button mul = findViewById(R.id.mul);
         Button div = findViewById(R.id.div);
+        Button btnHistory=findViewById(R.id.his);
+        Button btnClearHistory = findViewById(R.id.clhis);
         TextView result = findViewById(R.id.result);
 
 
@@ -70,6 +76,30 @@ public class MainActivity extends AppCompatActivity {
                 double n2 = Double.parseDouble(num2.getText().toString());
                 double ans = n1 / n2;
                 result.setText("Result: " + ans);
+            }
+        });
+
+        btnHistory.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (historyList.isEmpty()) {
+                    result.setText("No history yet.");
+                    return;
+                }
+
+                StringBuilder sb = new StringBuilder("History:\n");
+                for (String item : historyList) {
+                    sb.append(item).append("\n");
+                }
+                result.setText(sb.toString());
+            }
+        });
+
+        btnClearHistory.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                historyList.clear();
+                result.setText("Result: ");
             }
         });
 
